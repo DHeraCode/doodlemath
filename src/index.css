@@ -1,111 +1,72 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Paleta y tipografías (configuración de Tailwind 4) */
+@theme {
+  --color-crema: #fffaf0;
+  --color-tinta: #33294a;
+  --color-sol: #ffe680;
+  --color-menta: #c5f0d8;
+  --color-lavanda: #e0d4fb;
+  --color-coral: #ffc2b4;
+  --color-cielo: #c4e6fb;
+  --font-mano: 'Caveat', cursive;
+  --font-sans: 'Nunito', system-ui, sans-serif;
 }
 
 body {
-  margin: 0;
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+:focus-visible { outline: 3px dashed #5b3fc4; outline-offset: 3px; }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@layer components {
+  .boceto {
+    border: 2.5px solid var(--color-tinta);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  .papel {
+    position: relative;
+    border: 2.5px solid var(--color-tinta);
+    border-radius: 18px 6px 22px 8px / 8px 20px 6px 24px;
+    background: white;
+    box-shadow: 6px 7px 0 var(--color-lavanda);
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
+  /* Cinta washi */
+  .papel::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 110px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: repeating-linear-gradient(45deg, var(--color-coral) 0 8px, #ffd9cf 8px 16px);
+    opacity: 0.9;
+  }
+  .boton {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    box-shadow: 3px 4px 0 var(--color-tinta);
+    cursor: pointer;
+  }
+  .boton:hover { animation: temblor 0.3s ease-in-out; }
+  .boton:active { transform: translate(3px, 4px); box-shadow: none; }
+  .resaltado {
+    background: linear-gradient(100deg, transparent 2%, var(--color-sol) 5% 94%, transparent 98%);
+    padding: 0 0.6rem;
+    border-radius: 0.6em 0.2em;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+
+@keyframes temblor {
+  25% { transform: rotate(-2deg) scale(1.03); }
+  75% { transform: rotate(2deg) scale(1.03); }
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  .boton:hover { animation: none; }
 }

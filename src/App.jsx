@@ -1,122 +1,44 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import Calculadora from './components/Calculadora'
+import Historial from './components/Historial'
+import { Estrella, Espiral, Subrayado } from './components/Doodles'
+import { useHistorial } from './hooks/useHistorial'
+import { MODOS } from './utils/calculos'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [modo, setModo] = useState('porcentaje')
+  const { historial, agregar, borrar } = useHistorial()
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="mx-auto max-w-md px-4 py-8 md:max-w-4xl">
+      <header className="mb-6 text-center">
+        <div className="flex items-center justify-center gap-3">
+          <Estrella className="h-9 w-9 -rotate-12" />
+          <h1 className="font-mano text-6xl">DoodleMath</h1>
+          <Espiral className="h-9 w-9" />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <Subrayado className="mx-auto h-3 w-56" />
+      </header>
 
-      <div className="ticks"></div>
+      <nav aria-label="Tipo de cálculo" className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {Object.entries(MODOS).map(([clave, m]) => (
+          <button
+            key={clave}
+            type="button"
+            aria-pressed={modo === clave}
+            onClick={() => setModo(clave)}
+            className={`boton boceto ${modo === clave ? `${m.color} underline decoration-wavy underline-offset-4` : 'bg-white'}`}
+          >
+            {m.nombre}
+          </button>
+        ))}
+      </nav>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <div className="grid items-start gap-8 md:grid-cols-2">
+        {/* key: al cambiar de modo se limpia el formulario */}
+        <Calculadora key={modo} modo={modo} onCalculo={agregar} />
+        <Historial historial={historial} onBorrar={borrar} />
+      </div>
+    </main>
   )
 }
-
-export default App
