@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  base: '/doodlemath/',
   plugins: [
     react(),
     tailwindcss(),
@@ -16,7 +17,6 @@ export default defineConfig({
         short_name: 'DoodleMath',
         description: 'Calculadora de porcentajes, descuentos y propinas',
         lang: 'es',
-        start_url: '/',
         display: 'standalone',
         theme_color: '#ffe680',
         background_color: '#fffaf0',
